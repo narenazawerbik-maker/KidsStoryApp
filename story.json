@@ -1,0 +1,33 @@
+{
+  "childName": "Shana",
+  "title": {
+    "ru": "Шана и маленькая птичка",
+    "en": "Shana and the Little Bird",
+    "tr": "Shana ve Küçük Kuş",
+    "ar": "شانا والعصفور"
+  },
+
+  "cover": "images/1.png",
+
+  "pages": [
+    {
+      "image": "images/1.png",
+      "text": {
+        "ru": "Жила-была маленькая девочка по имени Шана.",
+        "en": "Once upon a time there was a little girl named Shana.",
+        "tr": "Bir zamanlar Shana adında küçük bir kız yaşarmış.",
+        "ar": "كان يا مكان فتاة صغيرة اسمها شانا."
+      }
+    },
+
+    {
+      "image": "images/2.png",
+      "text": {
+        "ru": "Она встретила маленькую птичку.",
+        "en": "She met a little bird.",
+        "tr": "Küçük bir kuşla tanıştı.",
+        "ar": "التقت بعصفور صغير."
+      }
+    }
+  ]
+}
