@@ -3,82 +3,75 @@
 }
 
 body{
-
     margin:0;
     background:#eef5ff;
     font-family:Arial, sans-serif;
-
 }
 
 .reader{
-
-    max-width:900px;
+    max-width:700px;
     margin:auto;
     padding:20px;
     text-align:center;
-
 }
 
 #language{
-
-    padding:10px;
+    padding:12px;
     font-size:18px;
-    border-radius:10px;
-    border:1px solid #ccc;
+    border-radius:12px;
+    border:none;
     margin-bottom:20px;
-
 }
 
 #pageImage{
-
     width:100%;
     max-width:500px;
     border-radius:20px;
     box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
 
+#pageText{
+    margin:20px auto;
+    max-width:500px;
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    font-size:22px;
+    line-height:1.8;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
 }
 
 .buttons{
-
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
     gap:15px;
-    margin-top:25px;
-
+    margin-top:20px;
 }
 
 button{
-
     padding:14px 25px;
     font-size:18px;
     border:none;
-    border-radius:12px;
+    border-radius:14px;
     cursor:pointer;
     background:#6a5cff;
     color:white;
     transition:.3s;
-
 }
 
 button:hover{
-
     transform:scale(1.05);
-
 }
 
-@media (max-width:600px){
+@media(max-width:600px){
 
-    #pageImage{
-
-        max-width:100%;
-
+    #pageText{
+        font-size:18px;
     }
 
     button{
-
         width:100%;
-
     }
 
 }

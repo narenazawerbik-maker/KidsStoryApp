@@ -1,33 +1,40 @@
 let page = 0;
 let story = null;
-
-// اللغة الافتراضية
 let language = "ru";
 
 async function loadBook() {
 
-    const response = await fetch("story.json");
-    story = await response.json();
+    try {
 
-    showPage();
+        const response = await fetch("story.json");
+
+        if (!response.ok) {
+            throw new Error("Cannot load story.json");
+        }
+
+        story = await response.json();
+
+        showPage();
+
+    } catch (error) {
+
+        console.error("Error loading story:", error);
+
+    }
 
 }
 
 function showPage() {
 
-    document.getElementById("pageImage").src =
-        story.pages[page].image;
+    const img = document.getElementById("pageImage");
+    const txt = document.getElementById("pageText");
+
+    img.src = story.pages[page].image;
+
+    txt.innerText = story.pages[page].text[language];
 
 }
 
-// تغيير اللغة
-document.getElementById("language").addEventListener("change", function () {
-
-    language = this.value;
-
-});
-
-// التالي
 document.getElementById("next").addEventListener("click", function () {
 
     if (page < story.pages.length - 1) {
@@ -40,7 +47,6 @@ document.getElementById("next").addEventListener("click", function () {
 
 });
 
-// السابق
 document.getElementById("prev").addEventListener("click", function () {
 
     if (page > 0) {
@@ -53,8 +59,17 @@ document.getElementById("prev").addEventListener("click", function () {
 
 });
 
-// الاستماع
+document.getElementById("language").addEventListener("change", function () {
+
+    language = this.value;
+
+    showPage();
+
+});
+
 document.getElementById("listen").addEventListener("click", function () {
+
+    if (!story) return;
 
     speechSynthesis.cancel();
 
@@ -62,8 +77,11 @@ document.getElementById("listen").addEventListener("click", function () {
         story.pages[page].text[language]
     );
 
-    // اختيار صوت اللغة
     switch (language) {
+
+        case "ar":
+            speech.lang = "ar-SA";
+            break;
 
         case "ru":
             speech.lang = "ru-RU";
@@ -73,13 +91,8 @@ document.getElementById("listen").addEventListener("click", function () {
             speech.lang = "tr-TR";
             break;
 
-        case "en":
+        default:
             speech.lang = "en-US";
-            break;
-
-        case "ar":
-            speech.lang = "ar-SA";
-            break;
 
     }
 
