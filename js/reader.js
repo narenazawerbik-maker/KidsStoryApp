@@ -1,24 +1,33 @@
 let page = 0;
 let story = null;
-let language = "ru";
+let language = "ar";
 
 async function loadBook() {
 
     try {
 
-        const response = await fetch("story.json");
+        const currentStory = localStorage.getItem("currentStory") || "shana";
+
+        const response = await fetch(`stories/${currentStory}/story.json`);
 
         if (!response.ok) {
-            throw new Error("Cannot load story.json");
+            throw new Error("Story not found");
         }
 
         story = await response.json();
 
+        language = story.languages[0];
+
+        document.getElementById("language").value = language;
+
         showPage();
 
-    } catch (error) {
+    } catch (e) {
 
-        console.error("Error loading story:", error);
+        console.error(e);
+
+        document.getElementById("pageText").innerHTML =
+            "❌ تعذر تحميل القصة";
 
     }
 
@@ -26,16 +35,20 @@ async function loadBook() {
 
 function showPage() {
 
-    const img = document.getElementById("pageImage");
-    const txt = document.getElementById("pageText");
+    if (!story) return;
 
-    img.src = story.pages[page].image;
+    const current = story.pages[page];
 
-    txt.innerText = story.pages[page].text[language];
+    document.getElementById("pageImage").src = current.image;
+
+    document.getElementById("pageText").innerText =
+        current.text[language] ||
+        current.text["ar"] ||
+        "";
 
 }
 
-document.getElementById("next").addEventListener("click", function () {
+document.getElementById("next").onclick = () => {
 
     if (page < story.pages.length - 1) {
 
@@ -45,9 +58,9 @@ document.getElementById("next").addEventListener("click", function () {
 
     }
 
-});
+};
 
-document.getElementById("prev").addEventListener("click", function () {
+document.getElementById("prev").onclick = () => {
 
     if (page > 0) {
 
@@ -57,30 +70,35 @@ document.getElementById("prev").addEventListener("click", function () {
 
     }
 
-});
+};
 
-document.getElementById("language").addEventListener("change", function () {
+document.getElementById("language").onchange = function () {
 
     language = this.value;
 
     showPage();
 
-});
+};
 
-document.getElementById("listen").addEventListener("click", function () {
+document.getElementById("listen").onclick = () => {
 
     if (!story) return;
 
     speechSynthesis.cancel();
 
     const speech = new SpeechSynthesisUtterance(
-        story.pages[page].text[language]
+        story.pages[page].text[language] ||
+        story.pages[page].text["ar"]
     );
 
     switch (language) {
 
         case "ar":
             speech.lang = "ar-SA";
+            break;
+
+        case "en":
+            speech.lang = "en-US";
             break;
 
         case "ru":
@@ -91,16 +109,14 @@ document.getElementById("listen").addEventListener("click", function () {
             speech.lang = "tr-TR";
             break;
 
-        default:
-            speech.lang = "en-US";
-
     }
 
     speech.rate = 0.9;
+
     speech.pitch = 1;
 
     speechSynthesis.speak(speech);
 
-});
+};
 
 loadBook();

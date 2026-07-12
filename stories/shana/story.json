@@ -4,77 +4,77 @@
   "title": {
     "ar": "شانا والعصفور الصغير"
   },
-  "cover": "images/cover.png",
+  "cover": "stories/shana/cover.png",
   "languages": [
     "ar"
   ],
   "pages": [
     {
       "number": 0,
-      "image": "images/cover.png",
+      "image": "stories/shana/cover.png",
       "text": {
         "ar": "شانا والعصفور الصغير"
       }
     },
     {
       "number": 1,
-      "image": "images/1.png",
+      "image": "stories/shana/images/1.png",
       "text": {
         "ar": "عاشت الأميرة الصغيرة شانا مع والديها في قصر جميل تحيط به حدائق مليئة بالزهور. وكانت تحب المشي مع والدها في الحديقة كل صباح."
       }
     },
     {
       "number": 2,
-      "image": "images/2.png",
+      "image": "stories/shana/images/2.png",
       "text": {
         "ar": "وفي أحد الأيام، رأت عصفورًا صغيرًا مصابًا تحت شجرة كبيرة، فأرادت إنقاذه."
       }
     },
     {
       "number": 3,
-      "image": "images/3.png",
+      "image": "stories/shana/images/3.png",
       "text": {
         "ar": "حملته برفق إلى القصر، وطلبت من والديها أن يساعداها في معالجته، فوافقا على الفور."
       }
     },
     {
       "number": 4,
-      "image": "images/4.png",
+      "image": "stories/shana/images/4.png",
       "text": {
         "ar": "واظبت على إطعام العصفور مع كل وجبة عائلية، ليتعافى جسده وتعود إليه صحته."
       }
     },
     {
       "number": 5,
-      "image": "images/5.png",
+      "image": "stories/shana/images/5.png",
       "text": {
         "ar": "وكانت تمنحه وقتًا كافيًا من النوم الهادئ ليتعافى ويرتاح."
       }
     },
     {
       "number": 6,
-      "image": "images/6.png",
+      "image": "stories/shana/images/6.png",
       "text": {
         "ar": "مضت الأيام، وشفي العصفور تمامًا، فأخذ يغني لشانا أجمل الأغاني. لكنه ظل يفتقد عائلته، فتعاطفت معه شانا وقررت أن تسعده."
       }
     },
     {
       "number": 7,
-      "image": "images/7.png",
+      "image": "stories/shana/images/7.png",
       "text": {
         "ar": "وفي صباح اليوم التالي، ذهبت مع والدها إلى الحديقة ليعيدا العصفور الطيب إلى أسرته."
       }
     },
     {
       "number": 8,
-      "image": "images/8.png",
+      "image": "stories/shana/images/8.png",
       "text": {
         "ar": "فرحت شانا كثيرًا بذلك، وكان والداها فخورين جدًا بها."
       }
     },
     {
       "number": 9,
-      "image": "images/9.png",
+      "image": "stories/shana/images/9.png",
       "text": {
         "ar": "إلى أميرتي الصغيرة شانا، أهديك هذه القصة، لأنك مثلها طيبة وحنونة."
       }
